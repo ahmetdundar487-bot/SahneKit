@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; media-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SahneKit · Video stüdyosu</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zm3 0v6h9V3M7 21v-8h10v8"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5a1 1 0 011-1h5l3 3h8a1 1 0 011 1v3M3 20l3-9h16l-3 9Z"/></symbol>
+<symbol id="export" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 14v6h18v-6"/></symbol>
+<symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18m-12 0V3h6v3m-10 0 1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+<symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 19 5-5 3 3 5-6 4 5"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M10 18V5l10-2v13m-10-6 10-2"/><ellipse cx="6.5" cy="18" rx="3.5" ry="3"/><ellipse cx="16.5" cy="16" rx="3.5" ry="3"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="m10 4 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm9-2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4 20 12 7 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7L5 19Z"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 1 1 0 12h-3M10 4l-6 6 6 6"/></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4Zm10-10 4 4"/></symbol>
+</defs></svg>
+<header>
+  <div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true" class="logo"><rect width="38" height="38" rx="11" fill="#9af3cc"/><path d="M9 12 18 7l11 6v5L18 12l-9 5zm0 8 11-6 9 5v6l-11 6-9-5v-4l10 5 6-4-6-3-10 5z" fill="#11241e" stroke="none"/></svg>SahneKit</div>
+  <label class="name"><svg><use href="#pencil"/></svg><input id="project" maxlength="70" aria-label="Proje adı" autocomplete="off"></label>
+  <div class="actions">
+    <button id="undoBtn" title="Son sahne işlemini geri al" aria-label="Geri al" class="icon" disabled><svg><use href="#undo"/></svg></button>
+    <button id="openBtn" class="plain" aria-label="Proje aç"><svg><use href="#folder"/></svg><span>Aç</span></button>
+    <button id="saveBtn" class="plain" aria-label="Projeyi kaydet"><svg><use href="#save"/></svg><span>Kaydet</span></button>
+    <button id="exportBtn" class="primary"><svg><use href="#export"/></svg>Dışa aktar</button>
+  </div>
+</header>
+<main>
+  <aside class="left">
+    <div class="heading"><h2>Sahneler <span class="badge" id="count"></span></h2>
+      <button class="icon" id="add" aria-label="Sahne ekle" title="Sahne ekle"><svg><use href="#plus"/></svg></button></div>
+    <button id="write" class="wide soft"><svg><use href="#spark"/></svg>Metinden oluştur</button>
+    <div id="list" aria-label="Sahne listesi"></div>
+    <div class="tools">
+      <button id="earlier" title="Yukarı taşı" aria-label="Yukarı taşı"><svg><use href="#up"/></svg></button>
+      <button id="later" title="Aşağı taşı" aria-label="Aşağı taşı"><svg class="flip"><use href="#up"/></svg></button>
+      <button id="copyBtn" title="Sahneyi çoğalt" aria-label="Sahneyi çoğalt"><svg><use href="#duplicate"/></svg></button>
+      <button id="remove" title="Sahneyi sil" aria-label="Sahneyi sil"><svg><use href="#trash"/></svg></button>
+    </div>
+    <div class="credit">DundarAI ile geliştirilmiştir.</div>
+  </aside>
+  <section class="viewer" aria-label="Video önizlemesi">
+    <div class="rack"><span class="meta"><i></i>ÖNİZLEME</span>
+      <div id="formats" class="segments" aria-label="Video boyutu">
+        <button data-ratio="9:16"><b></b>9:16</button>
+        <button data-ratio="16:9"><b></b>16:9</button>
+        <button data-ratio="1:1"><b></b>1:1</button>
+      </div><span id="dimensions"></span>
+    </div>
+    <div id="stage"><canvas id="screen" aria-label="Sahne önizlemesi"></canvas></div>
+    <div class="player">
+      <div class="transport">
+        <span class="time"><strong id="current">00:00</strong> / <span id="duration"></span></span>
+        <div><button id="prev" aria-label="Önceki sahne" class="icon"><svg class="flip"><use href="#next"/></svg></button>
+          <button id="playBtn" aria-label="Oynat" title="Oynat / Durdur (Boşluk)"><svg><use id="playIcon" href="#play"/></svg></button>
+          <button id="nextBtn" class="icon" aria-label="Sonraki sahne"><svg><use href="#next"/></svg></button></div>
+        <span class="time" id="playScene"></span>
+      </div>
+      <div class="seekarea"><div id="timeline"></div><input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Zaman çizelgesi"></div>
+    </div>
+  </section>
+  <aside class="right">
+    <div class="heading"><h2 id="sceneNo">Sahne 01</h2><div class="length"><input id="seconds" type="number" min="2" max="12" step=".1" aria-label="Sahne süresi"> sn</div></div>
+    <label for="title">Başlık</label><textarea rows="2" id="title" maxlength="68" spellcheck="true"></textarea>
+    <label for="body">Açıklama</label><textarea rows="3" id="body" maxlength="160"></textarea>
+    <label>Arka plan</label>
+    <div class="swatches" id="swatches"></div>
+    <div class="row"><button id="imageBtn" class="wide"><svg><use href="#image"/></svg><span id="imageLabel">Fotoğraf ekle</span></button>
+      <button id="clearImage" hidden aria-label="Fotoğrafı kaldır" class="icon"><svg><use href="#close"/></svg></button></div>
+    <div class="divider"></div>
+    <h2>Video ayarları</h2>
+    <label for="label">Seri adı</label><input id="label" maxlength="36" placeholder="İsteğe bağlı">
+    <label for="sound">Müzik ve ses</label>
+    <div class="row"><select id="sound"><option value="calm">Sakin piyano</option><option value="pulse">Hareketli ritim</option><option value="off">Sessiz</option></select>
+    <button id="musicBtn" title="Müzik veya seslendirme ekle" aria-label="Müzik veya seslendirme ekle"><svg><use href="#note"/></svg> Ekle</button></div>
+    <div class="row" id="audioInfo" hidden><small id="audioName"></small><button id="clearMusic" class="icon" aria-label="Sesi kaldır"><svg><use href="#close"/></svg></button></div>
+    <div class="row gain"><input type="range" id="volume" min="0" max="100" aria-label="Ses seviyesi"><output id="percent"></output></div>
+  </aside>
+</main>
+<input type="file" id="file" accept=".json" hidden><input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden>
+<input type="file" id="audioFile" accept=".mp3,.wav,.ogg,.m4a,.aac,.webm" hidden>
+<dialog id="scriptDlg">
+  <div class="heading"><h2>Metinden video oluştur</h2><button class="icon dismiss" aria-label="Kapat"><svg><use href="#close"/></svg></button></div>
+  <p>Her satır ayrı bir sahne olur. Başlığı açıklamadan <b>|</b> işaretiyle ayırabilirsin. Tek paragrafı otomatik böleriz.</p>
+  <textarea id="scriptText" rows="8" maxlength="4000" placeholder="Bir başlık | Sahnenin kısa açıklaması&#10;İkinci başlık | Hikâyenin devamı"></textarea>
+  <p id="planInfo"></p>
+  <button id="generate" class="primary wide">Sahneleri oluştur</button>
+</dialog>
+<dialog id="exportDlg">
+  <div class="heading"><h2>Videoyu dışa aktar</h2><button class="icon dismiss" aria-label="Kapat"><svg><use href="#close"/></svg></button></div>
+  <p id="exportInfo"></p>
+  <label for="quality">Çözünürlük</label>
+  <select id="quality"><option value="1080">Full HD · 1080p</option><option value="720">HD · 720p</option></select>
+  <p>Tarayıcı desteğine göre MP4 veya WebM oluşturulur. İşlem tamamlanana kadar sekmeyi açık tut.</p>
+  <button id="make" class="primary wide"><svg><use href="#download"/></svg>Videoyu oluştur</button>
+  <button id="srtBtn" class="wide"><svg><use href="#download"/></svg>Altyazıyı indir (.srt)</button>
+  <progress id="progress" max="1" value="0" hidden></progress>
+  <div id="exportStatus" role="status"></div>
+  <a id="ready" class="primary" download hidden>Videoyu indir</a>
+  <button id="cancelExport" hidden class="wide">İptal</button>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script id="seed" type="application/json">/*SEED*/</script>
+<script>/*SCRIPTS*/</script>
+</body></html>

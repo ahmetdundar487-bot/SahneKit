@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "Günün ilk ışığı",
+  "format": "9:16",
+  "soundtrack": "calm",
+  "volume": 0.62,
+  "label": "GÖKYÜZÜ GÜNLÜĞÜ",
+  "scenes": [
+    {
+      "title": "Güneş neden doğar?",
+      "body": "Her sabah gördüğümüz bu hareketin sırrı nerede?",
+      "style": "dawn",
+      "seconds": 4
+    },
+    {
+      "title": "Dünya dönüyor.",
+      "body": "Dünya kendi ekseni etrafında döner. Güneş’e bakan yüzü aydınlanır.",
+      "style": "planet",
+      "seconds": 5
+    },
+    {
+      "title": "Gece biterken",
+      "body": "Bulunduğumuz yer Güneş’e doğru döndükçe gökyüzü aydınlanır.",
+      "style": "wave",
+      "seconds": 4.5
+    },
+    {
+      "title": "Günaydın!",
+      "body": "Güneş’i ufukta görmeye başlarız. Yeni bir gün böyle doğar.",
+      "style": "dawn",
+      "seconds": 4.5
+    }
+  ]
+}

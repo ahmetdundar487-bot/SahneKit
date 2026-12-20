@@ -1,0 +1,4 @@
+Bir soruyla başla | Bir günde neler öğrenebilirsin?
+Küçük bir hedef seç | Tek bir konuyu seç ve onu kendine anlat.
+Bir örnek üret | Bugün öğrendiğini bir arkadaşına gösterecek kadar basitleştir.
+Yarın tekrar dene | Notlarına bakmadan örneği yeniden kur.

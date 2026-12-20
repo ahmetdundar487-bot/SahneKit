@@ -1,0 +1,34 @@
+{
+  "manifest_version": "0.3",
+  "name": "sahnekit",
+  "display_name": "SahneKit",
+  "version": "1.0.0",
+  "description": "Turn a script into an offline animated video project, timed subtitles and a portable editor.",
+  "long_description": "Create short lessons and explainers in Turkish or other languages. Plan scenes, adjust timing, and export locally in the included editor. No keys, cloud rendering or file uploads. DundarAI ile geliştirilmiştir.",
+  "author": {"name": "SahneKit contributors"},
+  "license": "MIT",
+  "icon": "icon.png",
+  "keywords": ["video", "subtitles", "accessibility", "turkish", "offline"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {"SAHNEKIT_DIR": "${user_config.output_directory}"}
+    }
+  },
+  "user_config": {
+    "output_directory": {
+      "type": "directory",
+      "title": "Project folder / Proje klasörü",
+      "description": "Choose an existing local folder. Each export gets a new subfolder. Her proje yeni bir alt klasöre yazılır.",
+      "required": true
+    }
+  },
+  "compatibility": {"platforms":["win32","darwin","linux"],"runtimes":{"node":">=18.0.0"}},
+  "tools": [
+    {"name":"sahnekit_plan","description":"Return a timed storyboard and SRT text from a script. No files are written."},
+    {"name":"sahnekit_create","description":"Save an editable video project, offline HTML editor and SRT subtitles in a new folder. The user exports the final video in the editor."}
+  ]
+}

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.mcpb binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.srt whitespace=-blank-at-eof

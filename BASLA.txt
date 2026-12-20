@@ -1,0 +1,13 @@
+SahneKit 1.0.0
+
+1. ZIP arşivini çıkar. dist klasöründeki SahneKit.html dosyasını bilgisayarında aç.
+2. “Metinden oluştur” seçeneğiyle kısa bir metin yapıştır.
+3. “Dışa aktar” ve “Videoyu oluştur” düğmelerine bas. İşlem bitince indirme düğmesine tıkla.
+
+Örnek video ve altyazı examples klasöründe.
+Türkçe rehber docs/KULLANIM.md dosyasında.
+DundarAI Anadolu 1 eklentisi dist/SahneKit-Anadolu.zip dosyasında.
+MCP uyumlu masaüstü uygulamaları için paket dist/SahneKit.mcpb dosyasında.
+
+Bağımsız düzenleyici çevrimdışı çalışır. GitHub veya başka bir uygulamada oturum açman gerekmez.
+DundarAI ile geliştirilmiştir.
